@@ -1,28 +1,18 @@
-import React from "react";
+export const SecondsCounter = (props) => {
 
-//include images into your bundle
-import rigoImage from "../../img/rigo-baby.jpg";
+	const { crono } = props
 
-//create your first component
-const Home = () => {
-	return (
-		<div className="text-center">
-            
-
-			<h1 className="text-center mt-5">Hello Rigo!</h1>
-			<p>
-				<img src={rigoImage} />
-			</p>
-			<a href="#" className="btn btn-success">
-				If you see this green button... bootstrap is working...
-			</a>
-			<p>
-				Made by{" "}
-				<a href="http://www.4geeksacademy.com">4Geeks Academy</a>, with
-				love!
-			</p>
+	return(
+		<div className='clock'>
+				<div className='box1'><i className="far fa-clock"></i></div>
+				<div className='box'>{Math.floor((crono / 100000) % 10)}</div>
+				<div className='box'>{Math.floor((crono / 10000) % 10)}</div>
+				<div className='box'>{Math.floor((crono / 1000) % 10)}</div>
+				<div className='box'>{Math.floor((crono /100) % 10)}</div>
+				<div className='box'>{Math.floor((crono / 10) % 10)}</div>
+				<div className='box'>{Math.floor((crono / 1) % 10)}</div>
 		</div>
-	);
+	)
 };
 
-export default Home;
+export default SecondsCounter;
